@@ -5,6 +5,7 @@
     position: relative;
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     background: var(--bg-desktop);
     background-image: 
@@ -761,11 +762,12 @@
     /* CHARACTER STAGE ON MOBILE */
     #character-stage {
         right: 2px !important;
-        bottom: 34px !important;
+        bottom: calc(34px + env(safe-area-inset-bottom, 0px)) !important;
         z-index: 70 !important;
         transform: scale(0.65) !important;
         transform-origin: bottom right !important;
         pointer-events: auto !important;
+        -webkit-tap-highlight-color: transparent !important;
     }
 
     .character-quickbar {
@@ -776,6 +778,7 @@
     .character-quickbar button {
         font-size: 6px;
         padding: 2px 4px;
+        -webkit-tap-highlight-color: transparent !important;
     }
 
     .pixel-speech-bubble {
@@ -795,8 +798,8 @@
         width: calc(100vw - 12px) !important;
         max-width: calc(100vw - 12px) !important;
         min-width: 0 !important;
-        height: calc(100vh - 72px) !important;
-        max-height: calc(100vh - 72px) !important;
+        height: calc(100dvh - 72px - env(safe-area-inset-bottom, 0px)) !important;
+        max-height: calc(100dvh - 72px - env(safe-area-inset-bottom, 0px)) !important;
         transform: none !important;
         z-index: 500 !important;
     }
@@ -910,8 +913,14 @@
 
     /* TASKBAR ON MOBILE */
     #taskbar {
-        height: 32px;
-        padding: 0 4px;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: calc(32px + env(safe-area-inset-bottom, 0px)) !important;
+        padding: 0 4px !important;
+        padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+        z-index: 9999 !important;
     }
 
     #taskbar-windows {

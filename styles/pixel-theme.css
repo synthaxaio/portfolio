@@ -92,11 +92,23 @@ body.theme-dracula {
     image-rendering: crisp-edges;
     user-select: none;
     -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent !important;
+    outline: none !important;
+}
+
+canvas, #character-stage, .character-container, button, a {
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-touch-callout: none !important;
+    outline: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
 }
 
 html, body {
     width: 100%;
     height: 100%;
+    height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     background-color: var(--bg-dark);
     font-family: var(--font-pixel);

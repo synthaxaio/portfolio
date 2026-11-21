@@ -1,23 +1,23 @@
 // Portfolio Data: Projects, Skills, Character Sheet, & Achievements
-// Profile: Sina Chaos / Sina Gohar (MSc Biotechnology, Vibe Coder, Game Designer)
+// Profile: Sina Chaos / Sina Gohar (BSc Biotechnology, Vibe Coder, Game Designer)
 
 window.portfolioData = {
     profile: {
         name: "SINA CHAOS (SINA GOHAR)",
-        title: "M.Sc. Biotechnologist • Vibe Coder • Game Designer",
+        title: "B.Sc. Biotechnologist • Vibe Coder • Game Designer",
         level: 50,
         class: "Biotechnologist & Tech Alchemist",
-        hp: { current: 100, max: 100, label: "Cellular Vitality (M.Sc. Bio)" },
+        hp: { current: 100, max: 100, label: "Cellular Vitality (B.Sc. Bio)" },
         mp: { current: 98, max: 100, label: "Vibe Coding & AI Mana" },
         exp: { current: 9450, next: 10000 },
-        bio: "Biologist with a Master's degree in Biotechnology combining molecular sciences with vibe coding, game design, and intelligent automations. Passionate about task-oriented prompt engineering, DataCamp-certified data analysis & Git, Network+, and PC hardware & software diagnostics.",
+        bio: "Biologist with a Bachelor's degree in Biotechnology combining molecular sciences with vibe coding, game design, and intelligent automations. Passionate about task-oriented prompt engineering, DataCamp-certified data analysis & Git, Network+, and PC hardware & software diagnostics.",
         location: "Bio-Digital Synthesis Lab / Earth",
         guild: "Bio-Informatics & Vibe Coding Guild",
         alignment: "Chaotic Creative / Bio-Hacker"
     },
 
     stats: [
-        { label: "BIOTECHNOLOGY (M.Sc.)", val: 98, desc: "Molecular Biology, Genetic Engineering, Cell Research" },
+        { label: "BIOTECHNOLOGY (B.Sc.)", val: 98, desc: "Molecular Biology, Genetic Engineering, Cell Research" },
         { label: "VIBE CODING & PROMPT ENG", val: 96, desc: "Task-Oriented Prompt Engineering, Rapid AI Prototyping" },
         { label: "GAME DESIGN & CRAFT", val: 91, desc: "Interactive Mechanics, Retro Loops, Systems Design" },
         { label: "DATA ANALYSIS (DATACAMP)", val: 93, desc: "DataCamp Certified, Statistical Modeling & Insights" },
@@ -29,12 +29,12 @@ window.portfolioData = {
     skills: [
         { 
             id: "biotech", 
-            name: "M.Sc. Biotechnology", 
+            name: "B.Sc. Biotechnology", 
             category: "Life Sciences", 
             tier: "Mythic", 
             icon: "🧬", 
             power: "Genetic Synthesis", 
-            desc: "Master of Science in Biotechnology. Expertise in molecular biology, biochemical pathways, genetic systems, and clinical/lab research protocols." 
+            desc: "Bachelor of Science in Biotechnology. Expertise in molecular biology, biochemical pathways, genetic systems, and clinical/lab research protocols." 
         },
         { 
             id: "vibe-coding", 
@@ -187,7 +187,7 @@ window.portfolioData = {
 
     achievements: [
         { id: "visitor", title: "First Steps", desc: "Landed on Sina Chaos's portfolio hub.", unlocked: true, icon: "👟" },
-        { id: "biologist", title: "Master of Science", desc: "Inspected Sina's M.Sc. Biotechnology credentials.", unlocked: true, icon: "🧬" },
+        { id: "biologist", title: "Bachelor of Science", desc: "Inspected Sina's B.Sc. Biotechnology credentials.", unlocked: true, icon: "🧬" },
         { id: "vibe_coder", title: "Flowstate Master", desc: "Vibe coded through the projects deck.", unlocked: false, icon: "🪄" },
         { id: "arcade_gamer", title: "High Scorer", desc: "Played the arcade minigame.", unlocked: false, icon: "🕹️" },
         { id: "crt_master", title: "Retro Purist", desc: "Enabled CRT scanline mode.", unlocked: false, icon: "📺" },

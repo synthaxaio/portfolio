@@ -63,7 +63,7 @@ class PixelCharacter {
 
         this.quotes = [
             "Greetings! I'm Sina Chaos's live avatar! Welcome to my portfolio!",
-            "First of all, I'm a biologist with an M.Sc. in Biotechnology!",
+            "First of all, I'm a biologist with a Bachelor's degree in Biotechnology!",
             "Currently vibe coding, crafting games, and building automations!",
             "Certified by DataCamp in Data Analysis & Git, plus Network+!",
             "PC hardware or software glitch? I diagnose and resolve issues fast.",

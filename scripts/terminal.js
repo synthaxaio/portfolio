@@ -114,7 +114,7 @@ class PixelTerminal {
 <span class='term-green'>  ▲   ▲  </span>   sina@bio-chaos
 <span class='term-green'> ( o.o ) </span>   --------------
 <span class='term-green'>  > ^ <  </span>   USER: Sina Chaos / Sina Gohar
-<span class='term-green'> (     ) </span>   ROLE: M.Sc. Biotechnologist • Vibe Coder
+<span class='term-green'> (     ) </span>   ROLE: B.Sc. Biotechnologist • Vibe Coder
 <span class='term-green'>  " " "  </span>   FOCUS: Game Design & Workflow Automations
             CERTS: DataCamp (Git, Data Analysis), Network+
             SYSTEM: PC Diagnostics (HW/SW) • 100% Pixel Art

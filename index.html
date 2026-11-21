@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1d1b32">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Sina Chaos (Sina Gohar) | Pixel Art Portfolio & Live Character</title>
+    <!-- Pixel Theme & UI Styles -->
+    <link rel="stylesheet" href="styles/pixel-theme.css?v=2">
+    <link rel="stylesheet" href="styles/pixel-ui.css?v=2">
+</head>
+<body>
+
+    <!-- CRT & SCANLINE OVERLAY -->
+    <div id="crt-overlay"></div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="pixel-toast">Ready!</div>
+
+    <!-- MAIN DESKTOP ENVIRONMENT -->
+    <main id="desktop">
+
+        <!-- 1. TOP SYSTEM BAR -->
+        <header id="topbar">
+            <div class="topbar-left">
+                <div class="topbar-brand">
+                    <span class="topbar-brand-icon">★</span>
+                    <span>PIXEL.OS</span>
+                </div>
+                <button class="pixel-btn topbar-btn" id="theme-toggle-btn">PALETTE: PICO-8</button>
+                <button class="pixel-btn topbar-btn" id="crt-toggle-btn">CRT: ON</button>
+            </div>
+            <div class="topbar-right">
+                <button class="pixel-btn topbar-btn" id="audio-toggle-btn">SFX: ON</button>
+                <button class="pixel-btn topbar-btn btn-cyan" id="bgm-toggle-btn">BGM: OFF</button>
+                <span id="system-clock">00:00:00</span>
+            </div>
+        </header>
+
+        <!-- 2. DESKTOP ICONS GRID -->
+        <nav id="desktop-icons">
+            <button class="desktop-icon pixel-clickable" data-target="win-about" title="Character Sheet">
+                <div class="desktop-icon-img">🧙</div>
+                <div class="desktop-icon-label">About.exe</div>
+            </button>
+            <button class="desktop-icon pixel-clickable" data-target="win-projects" title="Arcade Cartridges">
+                <div class="desktop-icon-img">🕹️</div>
+                <div class="desktop-icon-label">Projects.rom</div>
+            </button>
+            <button class="desktop-icon pixel-clickable" data-target="win-skills" title="Equipment & Skills">
+                <div class="desktop-icon-img">⚔️</div>
+                <div class="desktop-icon-label">Skills.inv</div>
+            </button>
+            <button class="desktop-icon pixel-clickable" data-target="win-terminal" title="Interactive CLI">
+                <div class="desktop-icon-img">📟</div>
+                <div class="desktop-icon-label">Terminal.sh</div>
+            </button>
+            <button class="desktop-icon pixel-clickable" data-target="win-minigame" title="Play Arcade Game">
+                <div class="desktop-icon-img">⭐</div>
+                <div class="desktop-icon-label">Arcade.game</div>
+            </button>
+            <button class="desktop-icon pixel-clickable" data-target="win-wardrobe" title="Customize Character">
+                <div class="desktop-icon-img">👗</div>
+                <div class="desktop-icon-label">Dressing.app</div>
+            </button>
+            <button class="desktop-icon pixel-clickable" data-target="win-contact" title="Send Transmissions">
+                <div class="desktop-icon-img">📬</div>
+                <div class="desktop-icon-label">Mailbox.msg</div>
+            </button>
+        </nav>
+
+        <!-- 3. INTERACTIVE PIXEL CHARACTER STAGE -->
+        <section id="character-stage" aria-label="Interactive Pixel Character">
+            <!-- Speech Bubble -->
+            <div id="char-speech-bubble" class="pixel-speech-bubble hidden">
+                <span id="char-speech-text">Hello adventurer!</span>
+            </div>
+
+            <!-- Canvas Actors -->
+            <div class="character-container">
+                <canvas id="char-canvas" width="256" height="256" title="Move your cursor to look around! Click to talk, rub to pet!"></canvas>
+                <canvas id="companion-canvas" width="96" height="96" title="Cute companion slime!"></canvas>
+            </div>
+
+            <!-- Character Quick Actions -->
+            <div class="character-quickbar">
+                <button class="pixel-btn btn-primary" id="quick-headpat-btn">PET 💖</button>
+                <button class="pixel-btn btn-gold" id="quick-jump-btn">JUMP 👟</button>
+                <button class="pixel-btn btn-cyan" id="quick-wardrobe-btn">OUTFIT 👑</button>
+            </div>
+        </section>
+
+        <!-- ==================== PIXEL WINDOWS ==================== -->
+
+        <!-- WINDOW 1: ABOUT / CHARACTER SHEET -->
+        <article class="pixel-window" id="win-about">
+            <div class="window-titlebar">
+                <div class="window-title-left">
+                    <span class="window-title-icon">🧙</span>
+                    <span class="window-title">CHARACTER SHEET: PROFILE.EXE</span>
+                </div>
+                <div class="window-controls">
+                    <button class="pixel-btn window-control-btn btn-minimize">_</button>
+                    <button class="pixel-btn window-control-btn btn-maximize">□</button>
+                    <button class="pixel-btn window-control-btn btn-close">✕</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="char-sheet-grid">
+                    <div>
+                        <div class="sheet-header">
+                            <div class="sheet-name" id="profile-name">ALEX CHEN</div>
+                            <div class="sheet-class" id="profile-class">LVL 42 • PIXEL ALCHEMIST</div>
+                        </div>
+
+                        <!-- HP BAR -->
+                        <div class="stat-bar-container">
+                            <div class="stat-bar-label">
+                                <span>HP (COFFEE)</span>
+                                <span>100 / 100</span>
+                            </div>
+                            <div class="stat-bar-track">
+                                <div class="stat-bar-fill bar-hp" style="width: 100%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- MP BAR -->
+                        <div class="stat-bar-container">
+                            <div class="stat-bar-label">
+                                <span>MP (CREATIVE MANA)</span>
+                                <span>95 / 100</span>
+                            </div>
+                            <div class="stat-bar-track">
+                                <div class="stat-bar-fill bar-mp" style="width: 95%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- EXP BAR -->
+                        <div class="stat-bar-container">
+                            <div class="stat-bar-label">
+                                <span>EXP PROGRESS</span>
+                                <span>8,450 / 10,000</span>
+                            </div>
+                            <div class="stat-bar-track">
+                                <div class="stat-bar-fill bar-exp" style="width: 84.5%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="sheet-bio-box" id="profile-bio">
+                            Crafting pixel-perfect web experiences, interactive 3D worlds, and high-performance applications.
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="sheet-name" style="font-size: 8.5px; margin-bottom: 8px;">RPG ATTRIBUTES</div>
+                        <div id="profile-stats-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                        <div style="margin-top: 14px; display: flex; gap: 6px;">
+                            <button class="pixel-btn btn-cyan" onclick="winManager.open('win-projects')" style="flex: 1;">PROJECTS</button>
+                            <button class="pixel-btn btn-gold" onclick="winManager.open('win-contact')" style="flex: 1;">CONTACT</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- WINDOW 2: PROJECTS CARTRIDGE DECK -->
+        <article class="pixel-window hidden" id="win-projects">
+            <div class="window-titlebar">
+                <div class="window-title-left">
+                    <span class="window-title-icon">🕹️</span>
+                    <span class="window-title">ARCADE CARTRIDGE DECK: PROJECTS.ROM</span>
+                </div>
+                <div class="window-controls">
+                    <button class="pixel-btn window-control-btn btn-minimize">_</button>
+                    <button class="pixel-btn window-control-btn btn-maximize">□</button>
+                    <button class="pixel-btn window-control-btn btn-close">✕</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="projects-deck" id="projects-deck-container">
+                    <!-- Populated dynamically via scripts/main.js -->
+                </div>
+            </div>
+        </article>
+
+        <!-- WINDOW 3: SKILLS & INVENTORY -->
+        <article class="pixel-window hidden" id="win-skills">
+            <div class="window-titlebar">
+                <div class="window-title-left">
+                    <span class="window-title-icon">⚔️</span>
+                    <span class="window-title">INVENTORY & TECH SPELLBOOK</span>
+                </div>
+                <div class="window-controls">
+                    <button class="pixel-btn window-control-btn btn-minimize">_</button>
+                    <button class="pixel-btn window-control-btn btn-maximize">□</button>
+                    <button class="pixel-btn window-control-btn btn-close">✕</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="inventory-container">
+                    <div>
+                        <div style="font-size: 8px; color: var(--accent-gold); margin-bottom: 8px;">EQUIPMENT SLOTS:</div>
+                        <div class="inventory-grid" id="inventory-grid">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                    <div>
+                        <div style="font-size: 8px; color: var(--accent-cyan); margin-bottom: 8px;">ITEM INSPECTOR:</div>
+                        <div class="item-inspector" id="item-inspector-content">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- WINDOW 4: RETRO TERMINAL -->
+        <article class="pixel-window hidden" id="win-terminal">
+            <div class="window-titlebar">
+                <div class="window-title-left">
+                    <span class="window-title-icon">📟</span>
+                    <span class="window-title">TERMINAL (TTY1) - PIXELOS</span>
+                </div>
+                <div class="window-controls">
+                    <button class="pixel-btn window-control-btn btn-minimize">_</button>
+                    <button class="pixel-btn window-control-btn btn-maximize">□</button>
+                    <button class="pixel-btn window-control-btn btn-close">✕</button>
+                </div>
+            </div>
+            <div class="window-body" style="padding: 4px;">
+                <div id="terminal-window" class="terminal-window-body">
+                    <div class="terminal-output"></div>
+                    <div class="terminal-input-row">
+                        <span>guest@pixel-os:~$</span>
+                        <input type="text" class="terminal-input" autocomplete="off" spellcheck="false" placeholder="type 'help'...">
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- WINDOW 5: PLAYABLE ARCADE MINIGAME -->
+        <article class="pixel-window hidden" id="win-minigame">
+            <div class="window-titlebar">
+                <div class="window-title-left">
+                    <span class="window-title-icon">⭐</span>
+                    <span class="window-title">ARCADE: PIXEL STAR CATCHER</span>
+                </div>
+                <div class="window-controls">
+                    <button class="pixel-btn window-control-btn btn-minimize">_</button>
+                    <button class="pixel-btn window-control-btn btn-maximize">□</button>
+                    <button class="pixel-btn window-control-btn btn-close">✕</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="minigame-container">
+                    <canvas id="minigame-canvas" width="480" height="320"></canvas>
+                    <div style="display: flex; gap: 8px; width: 100%;">
+                        <button class="pixel-btn btn-primary" id="minigame-start-btn" style="flex: 1;">START GAME (SPACE)</button>
+                        <button class="pixel-btn" onclick="showToast('Use A / D or Arrow Keys or Mouse')" style="flex: 1;">INSTRUCTIONS</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- WINDOW 6: WARDROBE / DRESSING ROOM -->
+        <article class="pixel-window hidden" id="win-wardrobe">
+            <div class="window-titlebar">
+                <div class="window-title-left">
+                    <span class="window-title-icon">👗</span>
+                    <span class="window-title">WARDROBE & ACCESSORIES</span>
+                </div>
+                <div class="window-controls">
+                    <button class="pixel-btn window-control-btn btn-minimize">_</button>
+                    <button class="pixel-btn window-control-btn btn-maximize">□</button>
+                    <button class="pixel-btn window-control-btn btn-close">✕</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="wardrobe-grid">
+                    <div>
+                        <div class="wardrobe-section-title">HEADWEAR:</div>
+                        <div class="wardrobe-btn-group">
+                            <button class="pixel-btn" data-hat="none">❌ Natural Hair</button>
+                            <button class="pixel-btn" data-hat="goggles">🥽 Bio Goggles</button>
+                            <button class="pixel-btn" data-hat="cat_ears">🐱 Cat Ears</button>
+                            <button class="pixel-btn" data-hat="wizard">🧙 Wizard</button>
+                            <button class="pixel-btn" data-hat="headphones">🎧 Gaming</button>
+                            <button class="pixel-btn" data-hat="crown">👑 Crown</button>
+                            <button class="pixel-btn" data-hat="cap">🧢 Cap</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="wardrobe-section-title">OUTFIT:</div>
+                        <div class="wardrobe-btn-group">
+                            <button class="pixel-btn btn-primary" data-outfit="biologist">🧬 Biologist Suit</button>
+                            <button class="pixel-btn" data-outfit="hoodie">Cozy Hoodie</button>
+                            <button class="pixel-btn" data-outfit="cyber">Cyber Suit</button>
+                            <button class="pixel-btn" data-outfit="mage">Mage Robe</button>
+                        </div>
+                    </div>
+                    <div style="grid-column: span 2;">
+                        <div class="wardrobe-section-title">HAIR DYE:</div>
+                        <div class="wardrobe-btn-group">
+                            <button class="pixel-btn" data-hair-color="#4a2c20" style="color: #c9886b;">Dark Brown</button>
+                            <button class="pixel-btn" data-hair-color="#ff0055" style="color: #ff0055;">Neon Pink</button>
+                            <button class="pixel-btn" data-hair-color="#00f0ff" style="color: #00f0ff;">Cyan Blue</button>
+                            <button class="pixel-btn" data-hair-color="#f59e0b" style="color: #f59e0b;">Golden Blonde</button>
+                            <button class="pixel-btn" data-hair-color="#ffffff" style="color: #ffffff;">Silver White</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- WINDOW 7: CONTACT / TRANSMISSION -->
+        <article class="pixel-window hidden" id="win-contact">
+            <div class="window-titlebar">
+                <div class="window-title-left">
+                    <span class="window-title-icon">📬</span>
+                    <span class="window-title">DISPATCH POST OFFICE: CONTACT.MSG</span>
+                </div>
+                <div class="window-controls">
+                    <button class="pixel-btn window-control-btn btn-minimize">_</button>
+                    <button class="pixel-btn window-control-btn btn-maximize">□</button>
+                    <button class="pixel-btn window-control-btn btn-close">✕</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <form id="pixel-contact-form" class="contact-form">
+                    <div class="form-group">
+                        <label class="form-label" for="contact-name">ADVENTURER NAME:</label>
+                        <input type="text" id="contact-name" class="form-input" required placeholder="Your Name or Handle">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="contact-email">RETURN FREQUENCY (EMAIL):</label>
+                        <input type="email" id="contact-email" class="form-input" required placeholder="you@domain.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="contact-message">SCROLL MESSAGE:</label>
+                        <textarea id="contact-message" class="form-textarea" required placeholder="Write your quest proposition or greetings..."></textarea>
+                    </div>
+                    <button type="submit" class="pixel-btn btn-primary">SEND TRANSMISSION ✉️</button>
+                </form>
+
+                <div style="margin-top: 14px;">
+                    <div style="font-size: 7.5px; color: var(--accent-gold); margin-bottom: 6px;">QUICK TRANSMISSION CHANNELS:</div>
+                    <div class="social-links-row">
+                        <button class="pixel-btn btn-cyan" id="copy-email-btn">COPY EMAIL</button>
+                        <a href="https://github.com" target="_blank" class="pixel-btn">GITHUB 🐙</a>
+                        <a href="https://twitter.com" target="_blank" class="pixel-btn">TWITTER 🐦</a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- 4. BOTTOM TASKBAR -->
+        <footer id="taskbar">
+            <div class="taskbar-left">
+                <button class="pixel-btn" id="start-menu-btn" onclick="winManager.open('win-about')">
+                    <span>✦</span> QUEST MENU
+                </button>
+                <div id="taskbar-windows">
+                    <!-- Populated dynamically when windows are open -->
+                </div>
+            </div>
+            <div class="taskbar-right" style="font-size: 7.5px; color: var(--text-muted); padding-right: 6px;">
+                <span>TIP: PET CHARACTER FOR HEARTS!</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="scripts/audio.js"></script>
+    <script src="scripts/data.js"></script>
+    <script src="scripts/character.js"></script>
+    <script src="scripts/companion.js"></script>
+    <script src="scripts/windows.js"></script>
+    <script src="scripts/terminal.js"></script>
+    <script src="scripts/minigame.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>

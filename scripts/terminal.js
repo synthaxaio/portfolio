@@ -123,10 +123,10 @@ class PixelTerminal {
 
             case 'contact':
                 this.printLine("<span class='term-cyan'>[COMMUNICATION FREQUENCIES]:</span>");
-                this.printLine("  Email:    alex.chen.dev@example.com");
-                this.printLine("  GitHub:   github.com/pixel-alchemist");
-                this.printLine("  Twitter:  @pixel_dev_2026");
-                this.printLine("  Discord:  pixel_coder#0001");
+                this.printLine("  Email:    sina.chaos@example.com");
+                this.printLine("  GitHub:   github.com/sina-chaos");
+                this.printLine("  Twitter:  @sina_chaos");
+                this.printLine("  Discord:  sina_chaos#0001");
                 break;
 
             case 'clear':

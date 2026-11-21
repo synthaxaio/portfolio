@@ -350,7 +350,7 @@ function setupContactForm() {
 
     // Copy Discord / Email buttons
     document.getElementById('copy-email-btn')?.addEventListener('click', () => {
-        navigator.clipboard?.writeText('alex.chen.dev@example.com');
+        navigator.clipboard?.writeText('sina.chaos@example.com');
         showToast('Email address copied to clipboard!');
     });
 }

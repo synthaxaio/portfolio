@@ -118,6 +118,9 @@ function populateProjects() {
         card.className = 'cartridge-card';
 
         const tagsHtml = pr.tech.map(t => `<span class='cartridge-tag'>${t}</span>`).join('');
+        const demoBtnHtml = pr.demoUrl
+            ? `<button class='pixel-btn btn-cyan btn-demo' data-id='${pr.id}'>LAUNCH</button>`
+            : '';
 
         card.innerHTML = `
             <div>
@@ -130,13 +133,13 @@ function populateProjects() {
                 <div class='cartridge-tags'>${tagsHtml}</div>
             </div>
             <div class='cartridge-actions'>
-                <button class='pixel-btn btn-cyan btn-demo' data-id='${pr.id}'>LAUNCH</button>
+                ${demoBtnHtml}
                 <button class='pixel-btn btn-gold btn-code' data-id='${pr.id}'>SOURCE</button>
             </div>
         `;
 
         // Card action listeners
-        card.querySelector('.btn-demo').addEventListener('click', () => {
+        card.querySelector('.btn-demo')?.addEventListener('click', () => {
             showToast(`Booting Cartridge: ${pr.title}...`);
             if (window.liveChar) window.liveChar.say(`Loading ${pr.title}! Check out the demo!`);
             window.open(pr.demoUrl, '_blank');
@@ -144,6 +147,7 @@ function populateProjects() {
 
         card.querySelector('.btn-code').addEventListener('click', () => {
             showToast(`Opening repository for ${pr.title}`);
+            if (window.liveChar) window.liveChar.say(`The source for ${pr.title} is on GitHub!`);
             window.open(pr.repoUrl, '_blank');
         });
 

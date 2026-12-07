@@ -407,6 +407,12 @@
     flex: 1;
 }
 
+.projects-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+
 /* 8. SKILLS INVENTORY WINDOW */
 .inventory-container {
     display: grid;

@@ -110,77 +110,47 @@ window.portfolioData = {
         }
     ],
 
+    // GitHub hub for the Projects.rom deck and the contact channels.
+    github: {
+        profile: "https://github.com/synthaxaio",
+        handle: "github.com/synthaxaio"
+    },
+
+    // Real projects, newest first. Add a new object here and it appears
+    // automatically in the Projects.rom deck and the terminal 'projects' command.
+    // demoUrl is optional: leave it out and only the SOURCE button is shown.
     projects: [
         {
-            id: "geneflow-studio",
-            title: "GeneFlow Studio",
-            badge: "BIOTECH + AI",
-            genre: "Bioinformatics / Vibe App",
+            id: "proxyshare",
+            title: "ProxyShare",
+            badge: "ANDROID / NETWORKING",
+            genre: "VPN & Proxy Sharing App",
             year: "2026",
-            shortDesc: "Interactive DNA sequence analyzer and molecular visualizer created via task-oriented prompt vibe coding.",
-            tech: ["Python", "Biotechnology", "AI Prompting", "Web Canvas"],
-            stats: { accuracy: "99.4%", samples: "10k+", speed: "Real-time" },
-            previewColor: "#10b981",
-            demoUrl: "https://github.com",
-            repoUrl: "https://github.com",
+            shortDesc: "Android app that shares your VPN or local internet connection with PCs, consoles and other phones over USB, Wi-Fi hotspot or Bluetooth.",
+            tech: ["Kotlin", "Jetpack Compose", "HTTP / SOCKS5", "Robolectric"],
+            previewColor: "#22d3ee",
+            repoUrl: "https://github.com/synthaxaio/ProxyShare",
             highlights: [
-                "Real-time DNA sequence alignment and mutation detection",
-                "Built via AI vibe coding with zero boilerplate friction",
-                "Integrates molecular biotechnology protocols with web visualization"
+                "Dual-protocol engine running HTTP (8080) and SOCKS5 (1080) proxy servers on-device",
+                "Optional username/password auth shield plus live traffic and client connection monitoring",
+                "Material 3 UI with Robolectric + Roborazzi screenshot test suite"
             ]
         },
         {
-            id: "chaos-dungeon",
-            title: "Chaos Dungeon 2D",
-            badge: "GAME DESIGN",
-            genre: "Retro Pixel Action",
+            id: "vpen",
+            title: "VPEN",
+            badge: "CHROME EXTENSION",
+            genre: "Web Annotator & Scroll-Shot",
             year: "2026",
-            shortDesc: "Tactile retro dungeon adventure featuring custom pixel art, boss mechanics, and fluid physics.",
-            tech: ["Game Design", "Pixel Art", "Canvas 2D", "Web Audio API"],
-            stats: { levels: "16", fps: "60 FPS", rating: "5/5" },
-            previewColor: "#f59e0b",
-            demoUrl: "https://github.com",
-            repoUrl: "https://github.com",
+            shortDesc: "Chrome/Edge extension to draw, annotate and take sticky notes on any webpage with 100% scroll accuracy, plus Android-style full-page scroll shots exported as PNG or PDF.",
+            tech: ["Manifest V3", "JavaScript", "Shadow DOM", "jsPDF"],
+            previewColor: "#6366f1",
+            repoUrl: "https://github.com/synthaxaio/VPEN",
             highlights: [
-                "Custom 2D collision engine with sub-pixel precision",
-                "Chiptune audio synthesizer triggered by player action events",
-                "Dynamic level hazard scripting and procedural loot generation"
-            ]
-        },
-        {
-            id: "syspulse-automator",
-            title: "SysPulse Automator",
-            badge: "HARDWARE / NET",
-            genre: "Automation Tool",
-            year: "2025",
-            shortDesc: "Automated PC hardware and network diagnostics utility with real-time telemetry and self-healing scripts.",
-            tech: ["Network+", "HW Diagnostics", "PowerShell", "Python"],
-            stats: { resolved: "500+ Issues", uptime: "99.9%" },
-            previewColor: "#3b82f6",
-            demoUrl: "https://github.com",
-            repoUrl: "https://github.com",
-            highlights: [
-                "Automated detection of faulty RAM sectors and drive SMART errors",
-                "Network+ ping latency & packet loss isolation across local gateways",
-                "One-click system optimization and scheduled cleanup automations"
-            ]
-        },
-        {
-            id: "biodata-lab",
-            title: "BioData Analytics Lab",
-            badge: "DATA ANALYSIS",
-            genre: "Data Science Dashboard",
-            year: "2025",
-            shortDesc: "Statistical data analysis suite for biochemical assay benchmarks and lab experiment trend discovery.",
-            tech: ["Data Analysis", "Git", "Pandas", "Matplotlib"],
-            stats: { models: "12", certified: "DataCamp" },
-            previewColor: "#8b5cf6",
-            demoUrl: "https://github.com",
-            repoUrl: "https://github.com",
-            highlights: [
-                "DataCamp-certified statistical modeling and regression pipelines",
-                "Git version-controlled analysis notebooks with reproducible outputs",
-                "Automated curve fitting for biological enzyme kinetics"
+                "Sticky vector canvas keeps drawings locked to document coordinates while scrolling",
+                "Floating Shadow DOM toolbar with pen, ballpoint, highlighter, text and eraser tools",
+                "One-click full-page scroll shot that stitches viewports and bakes in annotations",
+                "Export the captured page as PNG or a continuous-page PDF"
             ]
         }
     ],

@@ -98,6 +98,7 @@ class PixelTerminal {
                 this.printLine("<span class='term-cyan'>[LOADED CARTRIDGES]:</span>");
                 projs.forEach((pr, i) => {
                     this.printLine(`  #${i + 1} <span class='term-yellow'>${pr.title}</span> (${pr.genre}) - ${pr.shortDesc}`);
+                    this.printLine(`      ${pr.repoUrl}`);
                 });
                 break;
 
@@ -124,7 +125,7 @@ class PixelTerminal {
             case 'contact':
                 this.printLine("<span class='term-cyan'>[COMMUNICATION FREQUENCIES]:</span>");
                 this.printLine("  Email:    sina.chaos@example.com");
-                this.printLine("  GitHub:   github.com/sina-chaos");
+                this.printLine(`  GitHub:   ${window.portfolioData?.github?.handle || 'github.com/synthaxaio'}`);
                 this.printLine("  Twitter:  @sina_chaos");
                 this.printLine("  Discord:  sina_chaos#0001");
                 break;

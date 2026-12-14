@@ -116,45 +116,6 @@ window.portfolioData = {
         handle: "github.com/synthaxaio"
     },
 
-    // Real projects, newest first. Add a new object here and it appears
-    // automatically in the Projects.rom deck and the terminal 'projects' command.
-    // demoUrl is optional: leave it out and only the SOURCE button is shown.
-    projects: [
-        {
-            id: "proxyshare",
-            title: "ProxyShare",
-            badge: "ANDROID / NETWORKING",
-            genre: "VPN & Proxy Sharing App",
-            year: "2026",
-            shortDesc: "Android app that shares your VPN or local internet connection with PCs, consoles and other phones over USB, Wi-Fi hotspot or Bluetooth.",
-            tech: ["Kotlin", "Jetpack Compose", "HTTP / SOCKS5", "Robolectric"],
-            previewColor: "#22d3ee",
-            repoUrl: "https://github.com/synthaxaio/ProxyShare",
-            highlights: [
-                "Dual-protocol engine running HTTP (8080) and SOCKS5 (1080) proxy servers on-device",
-                "Optional username/password auth shield plus live traffic and client connection monitoring",
-                "Material 3 UI with Robolectric + Roborazzi screenshot test suite"
-            ]
-        },
-        {
-            id: "vpen",
-            title: "VPEN",
-            badge: "CHROME EXTENSION",
-            genre: "Web Annotator & Scroll-Shot",
-            year: "2026",
-            shortDesc: "Chrome/Edge extension to draw, annotate and take sticky notes on any webpage with 100% scroll accuracy, plus Android-style full-page scroll shots exported as PNG or PDF.",
-            tech: ["Manifest V3", "JavaScript", "Shadow DOM", "jsPDF"],
-            previewColor: "#6366f1",
-            repoUrl: "https://github.com/synthaxaio/VPEN",
-            highlights: [
-                "Sticky vector canvas keeps drawings locked to document coordinates while scrolling",
-                "Floating Shadow DOM toolbar with pen, ballpoint, highlighter, text and eraser tools",
-                "One-click full-page scroll shot that stitches viewports and bakes in annotations",
-                "Export the captured page as PNG or a continuous-page PDF"
-            ]
-        }
-    ],
-
     achievements: [
         { id: "visitor", title: "First Steps", desc: "Landed on Sina Chaos's portfolio hub.", unlocked: true, icon: "👟" },
         { id: "biologist", title: "Bachelor of Science", desc: "Inspected Sina's B.Sc. Biotechnology credentials.", unlocked: true, icon: "🧬" },

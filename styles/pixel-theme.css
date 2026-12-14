@@ -58,9 +58,16 @@ body.theme-gameboy {
     --text-muted: #306230;
     --accent-primary: #0f380f;
     --accent-secondary: #306230;
-    --accent-gold: #8bac0f;
+    --accent-gold: #0f380f;
     --accent-cyan: #306230;
     --accent-green: #0f380f;
+}
+
+/* The game boy window is light, so gold text must be dark to stay visible.
+   Buttons and the toast use gold as a background, so their text stays light. */
+body.theme-gameboy .pixel-btn.btn-gold,
+body.theme-gameboy #pixel-toast {
+    color: #9bbc0f;
 }
 
 /* DRACULA MIDNIGHT THEME */
@@ -115,6 +122,19 @@ html, body {
     font-size: 11px;
     color: var(--text-primary);
     line-height: 1.5;
+}
+
+/* UNIVERSE BACKGROUND CANVAS */
+#universe {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 0;
+    pointer-events: none;
+    image-rendering: auto;
 }
 
 /* CUSTOM PIXEL CURSOR */

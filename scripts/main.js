@@ -106,18 +106,40 @@ function populateProfile() {
     }
 }
 
-// Populate Projects Deck
+// Populate Projects Deck from projects.json (data only, no code edit needed)
 function populateProjects() {
-    const data = window.portfolioData;
     const deck = document.getElementById('projects-deck-container');
-    if (!deck || !data?.projects) return;
+    if (!deck) return;
 
+    fetch('projects.json', { cache: 'no-store' })
+        .then(res => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+        })
+        .then(file => {
+            const list = Array.isArray(file) ? file : (file.projects || []);
+            if (window.portfolioData) window.portfolioData.projects = list;
+            renderProjects(deck, list);
+        })
+        .catch(err => {
+            console.error('projects.json could not load:', err);
+            deck.innerHTML = "<div class='cartridge-desc'>Could not load projects.json.</div>";
+        });
+}
+
+function renderProjects(deck, projects) {
     deck.innerHTML = '';
-    data.projects.forEach(pr => {
+
+    if (!projects.length) {
+        deck.innerHTML = "<div class='cartridge-desc'>No projects yet. Add one in projects.json.</div>";
+        return;
+    }
+
+    projects.forEach(pr => {
         const card = document.createElement('div');
         card.className = 'cartridge-card';
 
-        const tagsHtml = pr.tech.map(t => `<span class='cartridge-tag'>${t}</span>`).join('');
+        const tagsHtml = (pr.tech || []).map(t => `<span class='cartridge-tag'>${t}</span>`).join('');
         const demoBtnHtml = pr.demoUrl
             ? `<button class='pixel-btn btn-cyan btn-demo' data-id='${pr.id}'>LAUNCH</button>`
             : '';
@@ -134,7 +156,7 @@ function populateProjects() {
             </div>
             <div class='cartridge-actions'>
                 ${demoBtnHtml}
-                <button class='pixel-btn btn-gold btn-code' data-id='${pr.id}'>SOURCE</button>
+                ${pr.repoUrl ? `<button class='pixel-btn btn-gold btn-code' data-id='${pr.id}'>SOURCE</button>` : ''}
             </div>
         `;
 
@@ -145,7 +167,7 @@ function populateProjects() {
             window.open(pr.demoUrl, '_blank');
         });
 
-        card.querySelector('.btn-code').addEventListener('click', () => {
+        card.querySelector('.btn-code')?.addEventListener('click', () => {
             showToast(`Opening repository for ${pr.title}`);
             if (window.liveChar) window.liveChar.say(`The source for ${pr.title} is on GitHub!`);
             window.open(pr.repoUrl, '_blank');

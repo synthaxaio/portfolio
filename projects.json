@@ -1,0 +1,24 @@
+{
+  "projects": [
+    {
+      "id": "proxyshare",
+      "title": "ProxyShare",
+      "badge": "ANDROID / NETWORKING",
+      "genre": "VPN & Proxy Sharing App",
+      "year": "2026",
+      "shortDesc": "Android app that shares your VPN or local internet connection with PCs, consoles and other phones over USB, Wi-Fi hotspot or Bluetooth.",
+      "tech": ["Kotlin", "Jetpack Compose", "HTTP / SOCKS5", "Robolectric"],
+      "repoUrl": "https://github.com/synthaxaio/ProxyShare"
+    },
+    {
+      "id": "vpen",
+      "title": "VPEN",
+      "badge": "CHROME EXTENSION",
+      "genre": "Web Annotator & Scroll-Shot",
+      "year": "2026",
+      "shortDesc": "Chrome/Edge extension to draw, annotate and take sticky notes on any webpage with 100% scroll accuracy, plus Android-style full-page scroll shots exported as PNG or PDF.",
+      "tech": ["Manifest V3", "JavaScript", "Shadow DOM", "jsPDF"],
+      "repoUrl": "https://github.com/synthaxaio/VPEN"
+    }
+  ]
+}

@@ -7,10 +7,23 @@
     height: 100vh;
     height: 100dvh;
     overflow: hidden;
-    background: var(--bg-desktop);
-    background-image: 
-        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--bg-desktop) 0%, var(--bg-dark) 100%);
+    /* Clear so the universe canvas behind the desktop shows through. */
+    background: transparent;
+}
+
+/* Theme tint and dot grid over the universe, weak so the stars stay visible. */
+#desktop::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    background-color: rgba(15, 15, 27, 0.22);
+    background-color: color-mix(in srgb, var(--bg-desktop) 30%, transparent);
+    background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
     background-size: 24px 24px, 100% 100%;
 }
 
